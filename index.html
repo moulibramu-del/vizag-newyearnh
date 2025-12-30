@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vizag Outing Plan 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;400&display=swap" rel="stylesheet">
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        margin: 0;
+        padding: 0;
+        color: #f0f0f0;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        overflow: hidden;
+        position: relative;
+        transition: all 0.5s ease;
+    }
+
+    /* Background Video - Full Screen with More Zoom for Perfect Fit */
+    #bg-video {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        min-width: 100%;
+        min-height: 100%;
+        width: auto;
+        height: auto;
+        transform: translate(-50%, -50%) scale(1.15); /* Increased zoom to 1.15 for better full-screen coverage, including corners */
+        z-index: -2;
+        border: none;
+        object-fit: cover; /* Ensures it covers entire screen without distortion */
+    }
+
+    #overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.45); /* Lighter for super video clarity */
+        z-index: -1;
+    }
+
+    #splash {
+        text-align: center;
+        font-size: 32px;
+        font-weight: 700;
+        color: white;
+        text-shadow: 0 0 10px rgba(255, 255, 255, 0.8), 2px 2px 4px rgba(0,0,0,0.8);
+        padding: 20px;
+        max-width: 90%;
+        letter-spacing: 1px;
+        z-index: 2;
+        position: relative;
+        transition: opacity 0.6s ease;
+    }
+
+    /* Compact Plan Container */
+    .container {
+        width: 92%;
+        max-width: 680px;
+        margin: 15px auto;
+        overflow-y: auto;
+        position: relative;
+        padding: 18px;
+        display: none;
+        z-index: 2;
+        max-height: calc(100vh - 30px);
+        box-sizing: border-box;
+        opacity: 0;
+        transition: opacity 0.8s ease;
+    }
+
+    .header {
+        background: linear-gradient(135deg, #ff416c, #ff4b2b);
+        color: white;
+        padding: 32px 20px;
+        text-align: center;
+        border-radius: 20px;
+        margin-bottom: 32px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+    }
+
+    .initials {
+        font-size: 58px;
+        font-weight: 700;
+        letter-spacing: 10px;
+        text-shadow: 3px 3px 6px rgba(0,0,0,0.6);
+        margin-bottom: 15px;
+    }
+
+    .header h1 {
+        margin: 0;
+        font-size: 25px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        font-weight: 400;
+    }
+
+    .header p {
+        margin-top: 10px;
+        font-size: 15px;
+        font-weight: 500;
+        opacity: 0.95;
+    }
+
+    .timeline { padding: 0 10px; }
+    .event { display: flex; margin-bottom: 38px; position: relative; }
+    .time-badge {
+        background: rgba(0, 0, 0, 0.6);
+        color: #fff;
+        padding: 15px 10px;
+        border-radius: 15px;
+        font-weight: bold;
+        min-width: 92px;
+        text-align: center;
+        font-size: 15px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        backdrop-filter: blur(3px); /* Reduced blur for less blurriness */
+        border: 1px solid rgba(255,255,255,0.15);
+    }
+    .content {
+        background: rgba(255, 255, 255, 0.18); /* Slightly increased opacity for better contrast */
+        border-left: 6px solid;
+        padding: 20px;
+        margin-left: 18px;
+        border-radius: 0 18px 18px 0;
+        flex-grow: 1;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        backdrop-filter: blur(5px); /* Reduced blur from 12px to 5px for clearer text and less impact on video quality */
+    }
+
+    /* Color Coding */
+    .morning .time-badge, .morning .content { border-color: #FF9800; color: #FF9800; }
+    .afternoon .time-badge, .afternoon .content { border-color: #29B6F6; color: #29B6F6; }
+    .evening .time-badge, .evening .content { border-color: #66BB6A; color: #66BB6A; }
+    .night .time-badge, .night .content { border-color: #AB47BC; color: #AB47BC; }
+
+    .place-name { margin: 0 0 10px 0; font-size: 21px; font-weight: 800; color: #fff; }
+    .visit-time { display: inline-block; background: rgba(255,255,255,0.2); padding: 6px 12px; border-radius: 6px; font-size: 13.5px; color: #fff; margin-bottom: 15px; font-weight: 600; border: 1px solid rgba(255,255,255,0.1); }
+    .details { font-size: 15px; color: #e0e0e0; line-height: 1.6; }
+    .highlight { font-weight: bold; color: #ffeb3b; display: block; margin-top: 12px; font-size: 14px; }
+    .footer { text-align: center; padding: 20px; font-size: 17px; color: rgba(255,255,255,0.7); margin-top: 32px; border-top: 1px solid rgba(255,255,255,0.1); }
+</style>
+</head>
+<body>
+
+<iframe id="bg-video" src="https://www.youtube.com/embed/ByW1OLjjRIw?autoplay=1&mute=1&loop=1&playlist=ByW1OLjjRIw&controls=0&rel=0&showinfo=0&iv_load_policy=3&modestbranding=1&enablejsapi=1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+<div id="overlay"></div>
+
+<audio id="bgMusic" loop>
+    <source src="https://sentunes.online/mp32/mp3/2017/Dj%20-%20Duvvada%20Jagannadham%20(2017)/Dj%20128%20Kbps/Seeti%20Maar-SenSongsMp3.Co.mp3" type="audio/mp3">
+</audio>
+
+<div id="splash">
+    Screen midha okasari tap cheyandi! 🎶🔥
+</div>
+
+<div class="container" id="planContainer">
+    <div class="header">
+        <div class="initials">[M] [S] [N]</div>
+        <h1>Vizag Boys New Year Plan 2025 🎆</h1>
+        <p>Route: Marikavalasa ➔ City ➔ Beach | Dec 31st Chill Ride 🏍️</p>
+    </div>
+
+    <div class="timeline">
+        <div class="event morning">
+            <div class="time-badge">MORNING<br>START</div>
+            <div class="content">
+                <h3 class="place-name">1. Kambalakonda Eco Park 🌲</h3>
+                <div class="visit-time">⏱️ Time: 9:30 AM - 1:00 PM</div>
+                <p class="details">
+                    Morning fresh ga start! Nature walk, views, photos – perfect kickoff.<br>
+                    Park timings: 9 AM - 4:30 PM.<br>
+                    <span class="highlight">🎫 Entry: ₹40-50 per head</span>
+                </p>
+            </div>
+        </div>
+
+        <div class="event afternoon">
+            <div class="time-badge">AFTER<br>LUNCH</div>
+            <div class="content">
+                <h3 class="place-name">2. Snow Station ❄️</h3>
+                <div class="visit-time">⏱️ Time: 2:00 PM - 4:00 PM</div>
+                <p class="details">
+                    <b>Loc:</b> Vishwanadh Sports Club, Port Stadium.<br>
+                    -8°C snow room – full winter vibe!<br>
+                    <span class="highlight">🎫 Ticket: ₹799-850</span>
+                </p>
+            </div>
+        </div>
+
+        <div class="event evening">
+            <div class="time-badge">EVENING<br>FUN</div>
+            <div class="content">
+                <h3 class="place-name">3. SkyZone Trampoline Park 🤸‍♂️</h3>
+                <div class="visit-time">⏱️ Time: 4:30 PM - 6:00 PM</div>
+                <p class="details">
+                    <b>Loc:</b> Port Stadium area.<br>
+                    Jump, dodgeball, slam dunk!<br>
+                    <span class="highlight">🎫 Budget: ₹600-900</span>
+                </p>
+            </div>
+        </div>
+
+        <div class="event night">
+            <div class="time-badge">NIGHT<br>VIBE</div>
+            <div class="content">
+                <h3 class="place-name">4. Maya World ✨ (Mirror Maze)</h3>
+                <div class="visit-time">⏱️ Time: 6:30 PM - 8:30 PM + Beach Walk</div>
+                <p class="details">
+                    <b>Loc:</b> TU-142 Museum, RK Beach.<br>
+                    New mirror rooms, illusions, lights – perfect ending!<br>
+                    Tarwata RK Beach lo walk & vibes.<br>
+                    <span class="highlight">🎫 Ticket: ₹150-200</span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        Ride Safe, Full Enjoy & Happy New Year 2026 Boys! 🏍️🎉😎
+    </div>
+</div>
+
+<script>
+    const audio = document.getElementById('bgMusic');
+    const splash = document.getElementById('splash');
+    const container = document.getElementById('planContainer');
+    audio.volume = 0.3;
+
+    document.body.addEventListener('click', function revealPlan() {
+        splash.style.opacity = '0';
+        setTimeout(() => { splash.style.display = 'none'; }, 600);
+
+        container.style.display = 'block';
+        setTimeout(() => { container.style.opacity = '1'; }, 100);
+
+        document.body.style.overflow = 'auto';
+        document.body.style.alignItems = 'flex-start';
+
+        container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+        if (audio.paused) {
+            audio.play().then(() => {
+                audio.currentTime = 25;
+            }).catch(e => console.log("Music issue"));
+        }
+
+        document.body.removeEventListener('click', revealPlan);
+    });
+
+    audio.play().catch(() => {});
+</script>
+
+</body>
+</html>
